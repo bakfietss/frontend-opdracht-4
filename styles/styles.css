@@ -1,0 +1,518 @@
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Roboto:wght@300;400;500;700&display=swap');
+
+/*=====================================================
+    Table of Contents
+    1. CSS Variables & Design Tokens
+    2. Global Styles & Resets
+    3. Typography
+    4. Utility Classes
+    5. Layout Components
+    6. Reusable Components
+        6.1 Buttons
+        6.2 Forms
+        6.3 Cards
+        6.4 Links
+    7. Page Sections
+        7.1 Header
+        7.2 Navigation
+        7.3 Introduction
+        7.4 Articles/Projects
+        7.5 USP/Services
+        7.6 Signup/Contact
+        7.7 Footer
+    8. Media Queries (future)
+=====================================================*/
+
+
+/*=====================================================
+    1. CSS Variables & Design Tokens
+=====================================================*/
+:root {
+    /* Colors */
+    --purple: #5722CD;
+    --blue: #4845E4;
+    --pink: #ED4385;
+    --black: #0C0C0C;
+    --white: #FFFFFF;
+    --light-purple: #F2F0FF;
+    --light-gray: #F3F6F9;
+    --gray: #7A7A7A;
+
+    /* Spacing Scale */
+    --spacing-xs: 0.5rem;      /* 8px */
+    --spacing-sm: 1rem;        /* 16px */
+    --spacing-md: 1.5rem;      /* 24px */
+    --spacing-lg: 2.5rem;      /* 40px */
+    --spacing-xl: 5rem;        /* 80px */
+
+    /* Typography */
+    --font-heading: 'Merriweather', serif;
+    --font-body: 'Roboto', sans-serif;
+
+    --font-size-xs: 0.65rem;   /* 10.4px - small buttons */
+    --font-size-sm: 0.7rem;    /* 11.2px - footer, small text */
+    --font-size-base: 0.75rem; /* 12px - links, labels */
+    --font-size-md: 0.8rem;    /* 12.8px - form labels */
+    --font-size-lg: 0.9rem;    /* 14.4px - body, inputs */
+    --font-size-xl: 1rem;      /* 16px - navigation */
+    --font-size-2xl: 2rem;     /* 32px - h2 in signup */
+
+    /* Shadows */
+    --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.15);
+    --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.15);
+    --shadow-strong: 0 8px 15px rgba(0, 0, 0, 0.3);
+    --shadow-image: 20px 25px 40px rgba(0, 0, 0, 0.25);
+
+    /* Border Radius */
+    --radius-sm: 2px;
+    --radius-md: 8px;
+    --radius-full: 50px;
+
+    /* Transitions */
+    --transition-base: 0.3s ease;
+
+    /* Max Widths */
+    --max-width-content: 700px;
+    --max-width-container: 1200px;
+    --max-width-article-text: 400px;
+    --max-width-article-image: 600px;
+}
+
+
+/*=====================================================
+    2. Global Styles & Resets
+=====================================================*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+html, body {
+    height: 100%;
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--black);
+    line-height: 1.6;
+}
+
+
+/*=====================================================
+    3. Typography
+=====================================================*/
+h1, h2 {
+    font-family: var(--font-heading);
+}
+
+h1 {
+    color: var(--white);
+}
+
+h2 {
+    color: var(--purple);
+}
+
+h3 {
+    color: var(--white);
+    font-weight: 300;
+}
+
+
+/*=====================================================
+    4. Utility Classes
+=====================================================*/
+
+/* Backgrounds */
+.gradient-primary {
+    background: linear-gradient(90deg, var(--purple), var(--blue));
+}
+
+.bg-light-gray {
+    background-color: var(--light-gray);
+}
+
+/* Flexbox Utilities */
+.flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.flex-column {
+    flex-direction: column;
+}
+
+.flex-row {
+    flex-direction: row;
+}
+
+/* Text Utilities */
+.text-center {
+    text-align: center;
+}
+
+.text-white {
+    color: var(--white);
+}
+
+.text-purple {
+    color: var(--purple);
+}
+
+.text-black {
+    color: var(--black);
+}
+
+.text-gray {
+    color: var(--gray);
+}
+
+.text-uppercase {
+    text-transform: uppercase;
+}
+
+/* Spacing Utilities */
+.mb-xs { margin-bottom: var(--spacing-xs); }
+.mb-sm { margin-bottom: var(--spacing-sm); }
+.mb-md { margin-bottom: var(--spacing-md); }
+.mb-lg { margin-bottom: var(--spacing-lg); }
+.mb-xl { margin-bottom: var(--spacing-xl); }
+
+.mt-xl { margin-top: var(--spacing-xl); }
+.p-lg { padding: var(--spacing-lg); }
+
+
+/*=====================================================
+    5. Layout Components
+=====================================================*/
+
+/* Main page wrapper */
+.page-sections {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Content Blocks */
+.single-content-block,
+.multiple-content-block {
+    min-height: 200px;
+    padding: 30px 40px 0px 40px;
+    width: 100%;
+}
+
+/* Centered content container */
+.center-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: var(--spacing-xl) var(--spacing-sm);
+    max-width: var(--max-width-content);
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* Bottom spacer for icons/decorations */
+.bottom-spacer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: var(--spacing-xl);
+}
+
+.bottom-spacer img {
+    width: 40px;
+    height: auto;
+}
+
+/* Remove bottom margin for header's bottom spacer */
+.section-header .bottom-spacer {
+    margin-bottom: 0;
+}
+
+
+/*=====================================================
+    6. Reusable Components
+=====================================================*/
+
+/*--------------------- 6.1 Buttons ---------------------*/
+.btn-primary {
+    cursor: pointer;
+    border: none;
+    padding: 15px 30px;
+    border-radius: var(--radius-full);
+    background-color: var(--pink);
+    color: var(--white);
+    text-transform: uppercase;
+    font-weight: 300;
+    letter-spacing: 1px;
+    font-size: var(--font-size-xs);
+    box-shadow: var(--shadow-strong);
+    transition: transform var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-image);
+}
+
+/*--------------------- 6.2 Forms ---------------------*/
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    text-align: left;
+}
+
+.contact-form label {
+    font-size: var(--font-size-md);
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: var(--spacing-xs);
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: var(--radius-sm);
+    border: none;
+    font-family: var(--font-body);
+    font-size: var(--font-size-lg);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: var(--spacing-md);
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.contact-form .btn-primary {
+    align-self: center;
+}
+
+/*--------------------- 6.3 Cards ---------------------*/
+.card {
+    border: 1.5px solid var(--purple);
+    padding: 30px;
+    box-shadow: var(--shadow-md);
+    transition: transform var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-strong);
+}
+
+/*--------------------- 6.4 Links ---------------------*/
+.link-primary {
+    color: var(--blue);
+    font-weight: 600;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: var(--font-size-base);
+    letter-spacing: 0.5px;
+    transition: opacity var(--transition-base);
+}
+
+.link-primary:hover {
+    opacity: 0.8;
+}
+
+
+/*=====================================================
+    7. Page Sections
+=====================================================*/
+
+/*--------------------- 7.1 Header ---------------------*/
+.section-header {
+    display: flex;
+    justify-content: center;
+    padding-bottom: 0;
+    margin-bottom: 0;
+}
+
+.header-content {
+    width: 100%;
+}
+
+/*--------------------- 7.2 Navigation ---------------------*/
+.header-navbar {
+    display: flex;
+    gap: 50px;
+    justify-content: flex-end;
+    margin-bottom: 0;
+}
+
+.header-navbar a {
+    text-decoration: none;
+    color: var(--white);
+    font-size: var(--font-size-xl);
+    font-weight: 300;
+    transition: opacity var(--transition-base);
+}
+
+.header-navbar a:hover {
+    opacity: 0.8;
+}
+
+/*--------------------- 7.3 Introduction ---------------------*/
+.introduction-content {
+    /* Uses .center-content and .bottom-spacer */
+}
+
+.introduction-content .center-content h2 {
+    line-height: 1.6;
+}
+
+.introduction-content .bottom-spacer p {
+    font-size: var(--font-size-lg);
+    font-weight: 300;
+}
+
+/*--------------------- 7.4 Articles/Projects ---------------------*/
+.article-content {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 60px;
+    margin-bottom: var(--spacing-xl);
+}
+
+/* Alternate article layout: every 2nd, 4th, 6th article has image on left */
+.article-content:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+/* Text content */
+.article-text-content {
+    max-width: var(--max-width-article-text);
+}
+
+.article-text-content h2 {
+    color: var(--black);
+    margin-bottom: var(--spacing-md);
+}
+
+.article-squiggle {
+    margin-bottom: var(--spacing-md);
+}
+
+.article-squiggle img {
+    width: 40px;
+    height: auto;
+}
+
+.article-description {
+    font-size: var(--font-size-lg);
+    line-height: 1.5;
+    font-weight: 700;
+    margin-bottom: var(--spacing-md);
+}
+
+/* Image wrapper */
+.article-img-wrapper img {
+    width: 100%;
+    max-width: var(--max-width-article-image);
+    box-shadow: var(--shadow-image);
+}
+
+/*--------------------- 7.5 USP/Services ---------------------*/
+.section-usp {
+    /* Uses .single-content-block */
+}
+
+.USP-content {
+    /* Uses .bottom-spacer */
+}
+
+.USP-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+    max-width: var(--max-width-container);
+    margin: 0 auto;
+}
+
+.USP-item {
+    flex: 1 1 300px;
+}
+
+.USP-item img {
+    width: 70px;
+    height: auto;
+    margin-bottom: var(--spacing-md);
+}
+
+.USP-item h3 {
+    color: var(--purple);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    margin-bottom: var(--spacing-md);
+}
+
+.USP-item p {
+    font-size: var(--font-size-sm);
+    line-height: 1.5;
+    color: var(--gray);
+}
+
+/*--------------------- 7.6 Signup/Contact ---------------------*/
+.section-signup {
+    color: var(--white);
+    display: flex;
+    justify-content: center;
+}
+
+.signup-content h2 {
+    color: var(--white);
+    font-family: var(--font-heading);
+    font-size: var(--font-size-2xl);
+    margin-bottom: var(--spacing-md);
+}
+
+.signup-content p {
+    color: var(--white);
+    font-weight: 300;
+    font-size: var(--font-size-base);
+    margin-bottom: var(--spacing-md);
+}
+
+/*--------------------- 7.7 Footer ---------------------*/
+.site-footer {
+    background: var(--black);
+    color: var(--white);
+    text-align: center;
+    padding: 20px 40px;
+    font-size: var(--font-size-sm);
+    font-weight: 300;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+
+/*=====================================================
+    8. Media Queries
+=====================================================*/
+/* TODO: Add responsive breakpoints for mobile/tablet */
+
+@media (max-width: 768px) {
+    /* Mobile styles here */
+}
+
+@media (max-width: 1024px) {
+    /* Tablet styles here */
+}
